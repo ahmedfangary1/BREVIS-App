@@ -1,0 +1,45 @@
+Software Ownership & Copyright Notice
+
+Developed & Owned By: Ahmed Fangary
+Copyright © 2026 Ahmed Fangary. All Rights Reserved.
+Product Name: BREVIS
+Software Version: 1.0.0
+
+1. Ownership
+
+BREVIS is proprietary software developed and owned by Ahmed Fangary. All rights, title, and interest in the software, including its source code, design, user interface, graphics, and original components, belong to the copyright owner, except for third-party components governed by their respective licenses.
+
+2. Copyright Protection
+
+Copyright © 2026 Ahmed Fangary. All Rights Reserved.
+
+The software and its original contents are protected by applicable copyright and intellectual property laws.
+
+3. Restrictions
+
+Without prior written permission from the copyright owner, no person or entity may:
+
+- Copy or reproduce the software.
+- Modify, reverse engineer, or redistribute the software, except where applicable law permits.
+- Sell, sublicense, or commercially distribute unauthorized copies.
+- Claim ownership of the software or its original components.
+- Remove or alter copyright notices.
+
+4. Third-Party Components
+
+BREVIS may include third-party libraries, frameworks, or components. Such components remain subject to their respective owners' licenses and terms. Nothing in this notice overrides those licenses.
+
+5. Disclaimer
+
+BREVIS is provided on an "AS IS" basis, without warranties of any kind, to the extent permitted by applicable law.
+
+6. Contact & Permissions
+
+For licensing, commercial use, redistribution permissions, or other copyright-related inquiries, please contact the copyright owner.
+
+Copyright Owner: Ahmed Fangary
+Software: BREVIS
+
+© 2026 Ahmed Fangary. All Rights Reserved.
+
+BREVIS — Developed by Ahmed Fangary.

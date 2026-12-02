@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BREVIS — Modern Video Converter for Windows</title>
+  <link rel="icon" href="assets/Brevis.png" />
+  <style>
+    :root {
+      --bg: #0f1014;
+      --surface: rgba(29, 31, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #9b9ca6;
+      --accent: #0a84ff;
+      --accent2: #1fa2ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 130, 75, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(10, 132, 255, 0.18), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 42px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .nav-brand img { width: 32px; height: 32px; }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 38px; }
+    .hero-logo { width: 88px; height: 88px; margin-bottom: 14px; filter: drop-shadow(0 12px 28px rgba(10,132,255,0.35)); }
+    .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero p { font-size: 17px; color: var(--muted); margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 14px;
+      text-decoration: none; font-weight: 700; font-size: 14.5px; transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(180deg, #1b99ff 0%, #0066e6 100%);
+      color: #fff; box-shadow: 0 10px 26px rgba(10,132,255,0.35);
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border: 1px solid rgba(56,162,255,0.45);
+    }
+    .meta-line { font-size: 13px; color: var(--muted); }
+    .hero-shot {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.55); margin-bottom: 48px;
+    }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+    .gal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center;
+    }
+    .gal-card img { width: 100%; border-radius: 10px; margin-bottom: 8px; }
+    .gal-card span { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+    .feat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .feat h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+    .feat p { font-size: 13.5px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; text-align: center; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    @media (max-width: 780px) {
+      .hero h1 { font-size: 32px; }
+      .gallery, .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="nav-brand">
+        <img src="assets/Brevis.png" alt="BREVIS" />
+        <span>BREVIS</span>
+      </div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
+    </nav>
+
+    <section class="hero">
+      <img src="assets/Brevis.png" class="hero-logo" alt="BREVIS Logo" />
+      <h1 data-en="BREVIS" data-ar="BREVIS — محوّل الفيديو العصري">BREVIS</h1>
+      <p data-en="A clean, modern Apple-inspired video converter for Windows — created by Ahmed Fangary and powered by our custom Brevis.Engine with NVIDIA NVENC & Intel QuickSync acceleration." data-ar="محوّل فيديو سريع وبسيط لويندوز مستوحى من تصميم أبل، من تطوير Ahmed Fangary ويعمل بمحركنا المخصص Brevis.Engine مع تسريع NVIDIA NVENC و Intel QuickSync.">
+        A clean, modern Apple-inspired video converter for Windows — created by Ahmed Fangary and powered by our custom Brevis.Engine with NVIDIA NVENC & Intel QuickSync acceleration.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe">
+          <span data-en="⬇ Download Installer (.exe)" data-ar="⬇ تحميل المثبّت (.exe)">⬇ Download Installer (.exe)</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip">
+          <span data-en="📦 Download Portable (.zip)" data-ar="📦 تحميل النسخة المحمولة (.zip)">📦 Download Portable (.zip)</span>
+        </a>
+      </div>
+      <div class="meta-line" data-en="v1.0.0 • Windows 10 / 11 (64-bit)" data-ar="الإصدار 1.0.0 • ويندوز 10 و 11 (64 بت)">
+        v1.0.0 • Windows 10 / 11 (64-bit)
+      </div>
+    </section>
+
+    <img id="mainShot" class="hero-shot" src="assets/screenshots/brevis-workspace-dark.png" alt="BREVIS Interface" />
+
+    <section class="gallery">
+      <div class="gal-card">
+        <img src="assets/screenshots/brevis-home-dark.png" alt="Welcome" />
+        <span data-en="Welcome & Drop Zone" data-ar="شاشة البداية وإسقاط الفيديو">Welcome &amp; Drop Zone</span>
+      </div>
+      <div class="gal-card">
+        <img src="assets/screenshots/brevis-workspace-light.png" alt="Light Theme" />
+        <span data-en="macOS Light Appearance" data-ar="الوضع الفاتح الأنيق">macOS Light Appearance</span>
+      </div>
+      <div class="gal-card">
+        <img src="assets/screenshots/brevis-workspace-ar.png" alt="Arabic RTL" />
+        <span data-en="Arabic RTL Interface" data-ar="الواجهة العربية RTL">Arabic RTL Interface</span>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <h3 data-en="Custom Brevis.Engine" data-ar="محرك Brevis.Engine المخصص">Custom Brevis.Engine</h3>
+        <p data-en="Dedicated .NET 8 native processing bridge with auto NVENC & QuickSync GPU detection, frame-accurate previews, and safe batch queue handling." data-ar="محرك معالجة مبني على .NET 8 يكتشف تسريع NVENC و QuickSync تلقائياً مع استخراج فوري للمعاينة وإدارة آمنة للدفعات.">
+          Dedicated .NET 8 native processing bridge with auto NVENC &amp; QuickSync GPU detection, frame-accurate previews, and safe batch queue handling.
+        </p>
+      </div>
+      <div class="feat">
+        <h3 data-en="6 One-Click Presets" data-ar="6 إعدادات جاهزة بضغطة واحدة">6 One-Click Presets</h3>
+        <p data-en="Fast 1080p, Mac 4K (HEVC), Universal MP4, Web Share 720p, Apple ProRes 422 (.mov), and 4K AV1 — plus custom RF quality slider & trim." data-ar="سريع 1080p، ماك 4K، شامل MP4، مشاركة ويب 720p، Apple ProRes 422، و 4K AV1 مع منزلق جودة مرئي وقص الفيديو.">
+          Fast 1080p, Mac 4K (HEVC), Universal MP4, Web Share 720p, Apple ProRes 422 (.mov), and 4K AV1 — plus custom RF quality slider &amp; trim.
+        </p>
+      </div>
+      <div class="feat">
+        <h3 data-en="Batch Queue & Subtitles" data-ar="قائمة الدفعات والترجمة">Batch Queue &amp; Subtitles</h3>
+        <p data-en="Drag & drop entire folders, encode sequentially with live ETA/FPS, pause/resume/stop, and embed or burn-in SRT subtitles." data-ar="اسحب مجلدات أو ملفات متعددة للتحويل المتتالي مع إيقاف مؤقت واستئناف ودعم ترجمات SRT مدمجة أو محروقة.">
+          Drag &amp; drop entire folders, encode sequentially with live ETA/FPS, pause/resume/stop, and embed or burn-in SRT subtitles.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div data-en="Developed & Owned By Ahmed Fangary • © 2026 Ahmed Fangary. All Rights Reserved." data-ar="تطوير وملكية Ahmed Fangary • جميع الحقوق محفوظة © 2026 Ahmed Fangary.">
+        Developed &amp; Owned By Ahmed Fangary • © 2026 Ahmed Fangary. All Rights Reserved.
+      </div>
+      <div style="margin-top:6px;">
+        <a href="https://github.com/ahmedfangary1/BREVIS-App">GitHub Page</a> •
+        <a href="https://github.com/ahmedfangary1/BREVIS-App/releases">Releases (.exe &amp; .zip)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let lang = "en";
+    function toggleLang() {
+      lang = lang === "en" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+      document.getElementById("mainShot").src = lang === "ar"
+        ? "assets/screenshots/brevis-workspace-ar.png"
+        : "assets/screenshots/brevis-workspace-dark.png";
+      document.querySelectorAll("[data-en]").forEach((el) => {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+    }
+  </script>
+</body>
+</html>
