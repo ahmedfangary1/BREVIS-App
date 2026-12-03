@@ -385,6 +385,38 @@
       overflow-x: auto;
       white-space: nowrap;
     }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 179, 71, 0.25);
+      border-radius: 10px;
+      padding: 6px 8px 6px 11px;
+      min-width: 0;
+    }
+    .cmd-box code {
+      font-size: 11px;
+      color: #ffd494;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.4;
+      direction: ltr;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 179, 71, 0.42);
+      background: rgba(255, 179, 71, 0.14);
+      color: #ffd494;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 179, 71, 0.26); }
 
     /* Gallery */
     .gallery {
@@ -679,21 +711,27 @@
               </div>
               <div class="plat-title">
                 <h3>Linux (x64)</h3>
-                <span data-en="Ubuntu / Debian / Fedora / Arch" data-ar="أوبونتو / ديبيان / فيدورا / آرتش">Ubuntu / Debian / Fedora / Arch</span>
+                <span data-en="1-Click .deb & Universal Bundle" data-ar="مثبّت بضغطة واحدة (.deb) وحزمة شاملة">1-Click .deb &amp; Universal Bundle</span>
               </div>
             </div>
-            <span class="plat-size">105 MB</span>
+            <span class="plat-size">80.3 / 102 MB</span>
           </div>
           <span class="engine-badge" data-en="Engine: PosixEngine • NVENC / QSV / VAAPI + FFmpeg" data-ar="المحرك: PosixEngine • دعم NVENC / QSV / VAAPI">Engine: PosixEngine • NVENC / QSV / VAAPI + FFmpeg</span>
-          <p class="plat-desc" data-en="Self-contained GTK / WebKit2 desktop bundle with static FFmpeg & FFprobe included — works offline out of the box with POSIX pause/resume signals." data-ar="حزمة متكاملة لنظام لينكس بواجهة GTK / WebKit2 مع FFmpeg مدمج — تعمل بدون إنترنت فور فك الضغط.">
-            Self-contained GTK / WebKit2 desktop bundle with static FFmpeg &amp; FFprobe included — works offline out of the box with POSIX pause/resume signals.
+          <p class="plat-desc" data-en="Double-click the .deb installer on Mint/Ubuntu/Debian for instant Applications menu setup, or run our one-line command on any distro." data-ar="ثبّته بضغطة واحدة عبر ملف .deb على منت وأوبونتو وديبيان مع اختصار وأيقونة جاهزة، أو عبر أمر التثبيت السريع لأي توزيعة.">
+            Double-click the .deb installer on Mint/Ubuntu/Debian for instant Applications menu setup, or run our one-line command on any distro.
           </p>
           <div class="plat-actions">
-            <a class="plat-btn plat-btn-main" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz">
-              <span data-en="⬇ Download Linux x64 (.tar.gz)" data-ar="⬇ تحميل للينكس (.tar.gz)">⬇ Download Linux x64 (.tar.gz)</span>
+            <a class="plat-btn plat-btn-main" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.0_amd64.deb">
+              <span data-en="⬇ 1-Click Installer (.deb)" data-ar="⬇ مثبّت بضغطة (.deb)">⬇ 1-Click Installer (.deb)</span>
+            </a>
+            <a class="plat-btn" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz">
+              <span data-en="📦 Bundle (.tar.gz)" data-ar="📦 حزمة شاملة (.tar.gz)">📦 Bundle (.tar.gz)</span>
             </a>
           </div>
-          <div class="plat-note">tar -xzf Brevis-v1.0.0-Linux-x64.tar.gz &amp;&amp; ./Brevis/Brevis</div>
+          <div class="cmd-box">
+            <code id="linuxOneLiner">curl -fsSL https://ahmedfangary1.github.io/BREVIS-App/install.sh | bash</code>
+            <button type="button" class="copy-btn" id="copyLinuxBtn" onclick="copyLinuxCmd()" data-en="Copy" data-ar="نسخ">Copy</button>
+          </div>
         </div>
 
         <!-- Android Card -->
@@ -885,12 +923,14 @@
         subAr: "نظام macOS (Intel و Apple Silicon) • تسريع VideoToolbox و ProRes 422"
       },
       linux: {
-        primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz",
-        primaryEn: "Download for Linux x64 (.tar.gz • 105 MB)",
-        primaryAr: "تحميل لنظام Linux x64 (.tar.gz • 105 ميجا)",
-        secondaryHref: null,
-        subEn: "Linux x64 (GTK / WebKit2) • Includes bundled FFmpeg, NVENC, QSV & VAAPI",
-        subAr: "لينكس x64 (GTK / WebKit2) • يشمل FFmpeg مدمج ودعم NVENC و QSV و VAAPI"
+        primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.0_amd64.deb",
+        primaryEn: "Download Linux Installer (.deb • 80.3 MB)",
+        primaryAr: "تحميل مثبّت لينكس (.deb • 80.3 ميجا)",
+        secondaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz",
+        secondaryEn: "Universal Bundle (.tar.gz • 102 MB)",
+        secondaryAr: "حزمة شاملة (.tar.gz • 102 ميجا)",
+        subEn: "1-Click .deb for Ubuntu / Mint / Debian • install.sh included in .tar.gz",
+        subAr: "تثبيت بضغطة واحدة (.deb) لأوبونتو ومنت وديبيان • مع سكربت تثبيت تلقائي"
       },
       android: {
         primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk",
@@ -954,6 +994,19 @@
         el.textContent = el.getAttribute("data-" + lang);
       });
       updateOsHero();
+    }
+
+    function copyLinuxCmd() {
+      const cmd = document.getElementById("linuxOneLiner").textContent;
+      const btn = document.getElementById("copyLinuxBtn");
+      const doneText = lang === "ar" ? "تم النسخ ✓" : "Copied ✓";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).catch(() => {});
+      }
+      btn.textContent = doneText;
+      setTimeout(() => {
+        btn.textContent = btn.getAttribute("data-" + lang);
+      }, 1800);
     }
 
     currentOs = detectOs();

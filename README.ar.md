@@ -36,8 +36,8 @@
     <img src="assets/download-macos-btn-ar.png" height="54" alt="تحميل لنظام macOS (.dmg)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz">
-    <img src="assets/download-linux-btn-ar.png" height="54" alt="تحميل لنظام Linux (.tar.gz)" />
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.0_amd64.deb">
+    <img src="assets/download-linux-deb-btn-ar.png" height="54" alt="مثبّت لينكس بضغطة واحدة (.deb)" />
   </a>
   &nbsp;
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk">
@@ -93,11 +93,11 @@
       <br />
       <sub><code>PosixEngine</code> + GTK WebKit2</sub>
       <br /><br />
-      حزمة مستقلة تشمل <strong>FFmpeg</strong> مدمج، ودعم <strong>NVENC / QSV / VAAPI</strong> وإشارات الإيقاف المؤقت.
+      مثبّت بضغطة واحدة <code>.deb</code> (Ubuntu / Mint / Debian) مع <strong>FFmpeg</strong> مدمج ودعم <strong>NVENC / QSV / VAAPI</strong>.
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz"><strong>حزمة لينكس (.tar.gz)</strong></a>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.0_amd64.deb"><strong>مثبّت (.deb)</strong></a> • <code>80.3 ميجا</code>
       <br />
-      <code>105 ميجا</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz"><strong>حزمة (.tar.gz)</strong></a> • <code>102 ميجا</code>
     </td>
     <td width="25%" valign="top">
       <strong>أندرويد (7.0+)</strong>
@@ -191,10 +191,12 @@
 - **Windows (`x64`)**: شغّل **`Brevis-Setup.exe`** لمثبّت ويندوز (عربي/إنجليزي)، أو فك ضغط **`Brevis-Portable-v1.0.0.zip`** وشغّل **`Brevis.exe`** مباشرة.
 - **macOS**: افتح **`Brevis-v1.0.0-macOS.dmg`** واسحب **BREVIS** إلى مجلد **Applications** (عند الفتح الأول إذا ظهر تنبيه أمان: كليك يمين ← **Open**).
 - **Linux (`x64`)**:
-  ```bash
-  tar -xzf Brevis-v1.0.0-Linux-x64.tar.gz
-  ./Brevis/Brevis
-  ```
+  - **تثبيت بالواجهة بضغطة واحدة (Ubuntu / Mint / Debian)**: حمّل **`brevis_1.0.0_amd64.deb`** واضغط عليه مرتين ثم اضغط **تثبيت**.
+  - **أو بسطر واحد لأي توزيعة**:
+    ```bash
+    curl -fsSL https://ahmedfangary1.github.io/BREVIS-App/install.sh | bash
+    ```
+  - **الحزمة المضغوطة**: فك ضغط `Brevis-v1.0.0-Linux-x64.tar.gz` وشغّل `./Brevis/install.sh` (أو `./Brevis/Brevis`).
 - **Android (`7.0+`)**: افتح ملف **`Brevis-v1.0.0-Android.apk`** واسمح بالتثبيت ثم اختر فيديوهاتك ليتم حفظ الناتج مباشرة في مجلد **`Movies/BREVIS`**.
 
 ---
