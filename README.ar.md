@@ -1,40 +1,47 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src="assets/Brevis.png" width="96" alt="شعار BREVIS" />
+  <img src="assets/Brevis.png" width="92" alt="شعار BREVIS" />
 </p>
 
-<h1 align="center">BREVIS — محوّل الفيديو العصري</h1>
+<h1 align="center">BREVIS — استوديو فيديو واحد. لكل الشاشات.</h1>
 
 <p align="center">
-  محوّل فيديو سريع وبسيط لأنظمة <strong>Windows و macOS و Linux و Android</strong> مستوحى من تصميم تطبيقات أبل، تم إنشاؤه وتطويره بالكامل بواسطة <strong>Ahmed Fangary</strong> ويعمل بمحركنا المخصص <strong><code>Brevis.Engine</code></strong> على ويندوز مع تسريع <strong>NVENC / QuickSync</strong> و<strong>VideoToolbox / FFmpeg</strong> و<strong>MediaCodec</strong> على أندرويد.
+  محوّل فيديو سريع وبسيط مستوحى من تصميم تطبيقات أبل، تم إنشاؤه وتطويره بالكامل بواسطة <strong>Ahmed Fangary</strong>.<br />
+  يعمل بكفاءة أصلية على أنظمة <strong>Windows و macOS و Linux و Android</strong> بنفس التجربة الهادئة والموحّدة.
+</p>
+
+<p align="center">
+  <a href="https://ahmedfangary1.github.io/BREVIS-App/">
+    <img src="assets/website-btn-ar.png" height="54" alt="الموقع الرسمي لـ BREVIS" />
+  </a>
+  &nbsp;
+  <a href="README.md">
+    <img src="assets/en-page-btn.png" height="54" alt="English Page" />
+  </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe">
-    <img src="assets/download-btn-ar.png" height="58" alt="تحميل المثبّت (.exe)" />
+    <img src="assets/download-btn-ar.png" height="54" alt="تحميل المثبّت (.exe)" />
   </a>
   &nbsp;
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip">
-    <img src="assets/download-zip-btn-ar.png" height="58" alt="تحميل النسخة المحمولة (.zip)" />
-  </a>
-  &nbsp;
-  <a href="README.md">
-    <img src="assets/en-page-btn.png" height="58" alt="English Page" />
+    <img src="assets/download-zip-btn-ar.png" height="54" alt="تحميل النسخة المحمولة (.zip)" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg">
-    <img src="assets/download-macos-btn-ar.png" height="56" alt="تحميل لنظام macOS (.dmg)" />
+    <img src="assets/download-macos-btn-ar.png" height="54" alt="تحميل لنظام macOS (.dmg)" />
   </a>
   &nbsp;
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz">
-    <img src="assets/download-linux-btn-ar.png" height="56" alt="تحميل لنظام Linux (.tar.gz)" />
+    <img src="assets/download-linux-btn-ar.png" height="54" alt="تحميل لنظام Linux (.tar.gz)" />
   </a>
   &nbsp;
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk">
-    <img src="assets/download-android-btn-ar.png" height="56" alt="تحميل لتطبيق Android (.apk)" />
+    <img src="assets/download-android-btn-ar.png" height="54" alt="تحميل لتطبيق Android (.apk)" />
   </a>
 </p>
 
@@ -48,8 +55,63 @@
 <br />
 
 <p align="center">
-  <img src="assets/screenshots/brevis-workspace-ar.png" width="840" alt="واجهة BREVIS العربية" />
+  <img src="assets/screenshots/brevis-hero-showcase-ar.png" width="880" alt="استعراض BREVIS للكمبيوتر والأندرويد" />
 </p>
+
+---
+
+## بنية متعددة الأنظمة — 4 منصات بسرعة العتاد الأصلية
+
+كل نسخة من **BREVIS** تتصل مباشرة بمحرك التسريع العتادي الخاص بجهازك لتقديم أعلى سرعة تحويل ممكنة **محليًا 100%** بدون إنترنت وبدون علامات مائية.
+
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <strong>ويندوز 10 / 11 (x64)</strong>
+      <br />
+      <sub>محرك <code>Brevis.Engine</code> (.NET 8)</sub>
+      <br /><br />
+      تسريع <strong>NVENC</strong> و<strong>QuickSync</strong>، تحويل دفعات ومجلدات، ProRes 422، حرق SRT، إيقاف مؤقت واستئناف.
+      <br /><br />
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe"><strong>المثبّت (.exe)</strong></a> • <code>34.1 ميجا</code>
+      <br />
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip"><strong>محمولة (.zip)</strong></a> • <code>42.0 ميجا</code>
+    </td>
+    <td width="25%" valign="top">
+      <strong>ماك (macOS)</strong>
+      <br />
+      <sub><code>PosixEngine</code> + Cocoa WebKit</sub>
+      <br /><br />
+      تسريع أبل <strong>VideoToolbox</strong> (H.264 / HEVC)، وتصدير ProRes 422 <code>.mov</code> لأجهزة Intel وApple Silicon.
+      <br /><br />
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg"><strong>حزمة ماك (.dmg)</strong></a>
+      <br />
+      <code>15.7 ميجا</code>
+    </td>
+    <td width="25%" valign="top">
+      <strong>لينكس (x64)</strong>
+      <br />
+      <sub><code>PosixEngine</code> + GTK WebKit2</sub>
+      <br /><br />
+      حزمة مستقلة تشمل <strong>FFmpeg</strong> مدمج، ودعم <strong>NVENC / QSV / VAAPI</strong> وإشارات الإيقاف المؤقت.
+      <br /><br />
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz"><strong>حزمة لينكس (.tar.gz)</strong></a>
+      <br />
+      <code>105 ميجا</code>
+    </td>
+    <td width="25%" valign="top">
+      <strong>أندرويد (7.0+)</strong>
+      <br />
+      <sub>Jetpack Media3 • <code>MediaCodec</code></sub>
+      <br /><br />
+      واجهة لمس أنيقة (داكن/فاتح) لضغط وتصغير وقص وكتم الفيديو وحفظه مباشرة في <code>Movies/BREVIS</code>.
+      <br /><br />
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk"><strong>تطبيق أندرويد (.apk)</strong></a>
+      <br />
+      <code>4.8 ميجا</code>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -77,55 +139,40 @@
 
 ---
 
-## التحميل حسب النظام
-
-| النظام | الحزمة | الحجم | ملاحظات |
-| :--- | :--- | :--- | :--- |
-| **ويندوز 10 / 11 (x64)** | [`Brevis-Setup.exe`](https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe) | `34.1 ميجا` | مثبّت قياسي باللغتين العربية والإنجليزية |
-| **ويندوز محمول (x64)** | [`Brevis-Portable-v1.0.0.zip`](https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip) | `42.0 ميجا` | فك الضغط وشغّل `Brevis.exe` مباشرة |
-| **ماك (macOS)** | [`Brevis-v1.0.0-macOS.dmg`](https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg) | `15.7 ميجا` | اسحب `Brevis.app` إلى مجلد Applications |
-| **لينكس (x64)** | [`Brevis-v1.0.0-Linux-x64.tar.gz`](https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz) | `105 ميجا` | حزمة متكاملة جاهزة للتشغيل مع FFmpeg |
-| **أندرويد (7.0+)** | [`Brevis-v1.0.0-Android.apk`](https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk) | `4.8 ميجا` | تسريع عتادي `MediaCodec` وحفظ في `Movies/BREVIS` |
-
----
-
 ## أبرز المميزات
 
-- **واجهة هادئة بأسلوب أبل**: تصميم أنيق ومتجاوب يعمل بسلاسة على شاشات الكمبيوتر والهواتف، مع مظهرين **داكن وفاتح** ودعم كامل للغة **العربية RTL والإنجليزية**.
-- **معاينة حية للفيديو**: استخراج فوري للقطات المعاينة مع أزرار تقليب الإطارات `<` `>`، وعرض الدقة والمدة والحجم الفعلي وتعديل اسم ومجلد الحفظ بسهولة.
-- **تسريع عتادي على كل الأنظمة**:
-  - **Windows**: محرك **`Brevis.Engine`** المبني على `.NET 8` مع اكتشاف **NVIDIA NVENC** و**Intel QuickSync**.
-  - **macOS و Linux**: محرك **`PosixEngine`** مع دعم **Apple VideoToolbox** و**NVENC / VAAPI** و**ProRes 422**.
-  - **Android**: محرك **Jetpack Media3 / MediaCodec** لتحويل وضغط الفيديو بسرعة العتاد وحفظه في مجلد `Movies/BREVIS`.
-- **دعم التحويل بالدفعة (Batch Queue)**: اسحب وأفلت عدة فيديوهات أو مجلدات كاملة ليتم تحويلها بالترتيب مع شريط التقدم والوقت المتبقي وإيقاف مؤقت واستئناف وحساب نسبة التوفير في المساحة.
-- **إعدادات واضحة ومختصرة**: اختيار الصيغة (`MP4 / MOV / MKV`)، والحجم (`الأصل / 4K / 1080p / 720p`)، ومنزلق الجودة البصري (`RF 14–34`)، والصوت (`AAC / الأصل / صامت`)، والترجمة (`إيقاف / تلقائي / ملف SRT`).
-- **نافذة خيارات إضافية**: التحكم اليدوي بالترميز والسرعة ومعدل الإطارات وقص الفيديو بالثواني وحرق الترجمة وإزالة التداخل وقص الحواف، مع قسم **الحقوق والملكية الفكرية**.
+- **تجربة موحّدة عبر كل الأجهزة**: واجهة هادئة على الكمبيوتر والهاتف بمظهرين **داكن وفاتح** ودعم كامل للغة **العربية RTL والإنجليزية**.
+- **معاينة حية للفيديو**: استخراج فوري للقطات المعاينة مع أزرار تقليب الإطارات `<` `>` وعرض الدقة والمدة والحجم وتعديل اسم ومجلد الحفظ.
+- **تسريع عتادي تلقائي**: يكتشف ويشغّل **NVENC** و**QuickSync** و**VideoToolbox** و**VAAPI** و**Android MediaCodec** تلقائياً مع دعم المعالج كبديل مرن.
+- **تحويل الدفعات بالترتيب (Batch Queue)**: اسحب وأفلت عدة فيديوهات أو مجلدات كاملة مع متابعة السرعة (`FPS`) والوقت المتبقي ونسبة التوفير في المساحة.
+- **تحكم كامل بدون تعقيد**: الصيغة (`MP4 / MOV / MKV`)، والدقة (`الأصل / 4K / 1080p / 720p`)، ومنزلق الجودة (`RF 14–34`)، والصوت (`AAC / الأصل / صامت`)، والترجمة (`إيقاف / تلقائي / ملف SRT`)، والقص الزمني والفلاتر.
+- **خصوصية كاملة 100% محليًا**: لا يتم رفع أي فيديو للإنترنت ولا توجد أي علامات مائية أو اشتراكات.
 
 ---
 
 ## الإعدادات الجاهزة (Presets)
 
-| الإعداد | الصيغة | الدقة المستهدفة | الترميز والملاحظات |
+| الإعداد | الصيغة | الدقة المستهدفة | الترميز والأنظمة المدعومة |
 | :--- | :--- | :--- | :--- |
-| **سريع 1080p** | `MP4` | `1080p` | تسريع الهاردوير (`NVENC` / `QuickSync` / `VideoToolbox` / `MediaCodec`) |
-| **ماك 4K** | `MP4` | `4K` | ترميز `HEVC` عالي الكفاءة |
+| **سريع 1080p** | `MP4` | `1080p` | تسريع الهاردوير (`NVENC` / `QSV` / `VideoToolbox` / `MediaCodec`) |
+| **ماك 4K** | `MP4` | `4K` | ترميز `HEVC` عالي الكفاءة عبر كل الأنظمة الأربعة |
 | **شامل** | `MP4` | `الأصل` | متوافق مع جميع الأجهزة (`H.264`) |
 | **مشاركة ويب** | `MP4` | `720p` | حجم مضغوط ومثالي للمشاركة السريعة |
-| **ProRes** | `MOV` | `الأصل` | صيغة احترافية للمونتاج (`Apple ProRes 422` للكمبيوتر) |
-| **4K AV1** | `MP4` | `4K` | ضغط `AV1` حديث (`QSV` / `SVT-AV1` للكمبيوتر) |
+| **ProRes** | `MOV` | `الأصل` | صيغة احترافية للمونتاج (`Apple ProRes 422`) — ويندوز / ماك / لينكس |
+| **4K AV1** | `MP4` | `4K` | ضغط `AV1` حديث (`QSV` / `SVT-AV1`) — ويندوز / ماك / لينكس |
 
 ---
 
-## التثبيت والتشغيل
+## طريقة التثبيت والتشغيل
 
-- **Windows**: شغّل `Brevis-Setup.exe` للتثبيت، أو فك ضغط `Brevis-Portable-v1.0.0.zip` وشغّل `Brevis.exe` مباشرة.
-- **macOS**: افتح `Brevis-v1.0.0-macOS.dmg` واسحب التطبيق إلى **Applications** (يعمل على أجهزة Intel وApple Silicon عبر Rosetta 2). عند التشغيل الأول إذا ظهر تنبيه أمان، اضغط كليك يمين ثم **Open**.
+- **Windows (`x64`)**: شغّل **`Brevis-Setup.exe`** لمثبّت ويندوز (عربي/إنجليزي)، أو فك ضغط **`Brevis-Portable-v1.0.0.zip`** وشغّل **`Brevis.exe`** مباشرة.
+- **macOS**: افتح **`Brevis-v1.0.0-macOS.dmg`** واسحب **BREVIS** إلى مجلد **Applications** (عند الفتح الأول إذا ظهر تنبيه أمان: كليك يمين ← **Open**).
 - **Linux (`x64`)**:
   ```bash
   tar -xzf Brevis-v1.0.0-Linux-x64.tar.gz
   ./Brevis/Brevis
   ```
-- **Android (`7.0+`)**: ثبّت ملف `Brevis-v1.0.0-Android.apk` على هاتفك واسمح بالتثبيت من المتصفح أو مدير الملفات، ثم اختر الفيديو للتحويل والحفظ مباشرة في `Movies/BREVIS`.
+- **Android (`7.0+`)**: افتح ملف **`Brevis-v1.0.0-Android.apk`** واسمح بالتثبيت ثم اختر فيديوهاتك ليتم حفظ الناتج مباشرة في مجلد **`Movies/BREVIS`**.
 
 ---
 
