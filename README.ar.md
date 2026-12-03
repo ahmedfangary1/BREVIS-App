@@ -8,7 +8,7 @@
 
 <p align="center">
   محوّل فيديو سريع وبسيط مستوحى من تصميم تطبيقات أبل، تم إنشاؤه وتطويره بالكامل بواسطة <strong>Ahmed Fangary</strong>.<br />
-  يعمل بكفاءة أصلية على أنظمة <strong>Windows و macOS و Linux و Android</strong> بنفس التجربة الهادئة والموحّدة.
+  اسحب وأفلت <strong>أكثر من مقطع فيديو أو مجلدات كاملة دفعة واحدة</strong> على أنظمة <strong>Windows و macOS و Linux و Android</strong>.
 </p>
 
 <p align="center">
@@ -109,6 +109,29 @@
       <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk"><strong>تطبيق أندرويد (.apk)</strong></a>
       <br />
       <code>4.8 ميجا</code>
+    </td>
+  </tr>
+</table>
+
+---
+
+## السحب والإفلات لأكثر من مقطع دفعة واحدة (Batch Queue)
+
+وداعًا لتحويل الفيديوهات واحدًا تلو الآخر — **اسحب وأفلت عشرات المقاطع أو مجلدات كاملة مباشرة داخل BREVIS** لتحويلها بالترتيب بضغطة واحدة:
+
+<table>
+  <tr>
+    <td width="52%" valign="middle">
+      <strong>مصمم لتحويل الدفعات الكبيرة بسهولة:</strong>
+      <ul>
+        <li><strong>سحب وإفلات عدة مقاطع ومجلدات دفعة واحدة</strong>: أفلت عدة فيديوهات أو مجلدًا كاملًا مباشرة في نافذة البرنامج على الكمبيوتر، أو اختر عدة مقاطع معًا في أندرويد.</li>
+        <li><strong>قائمة انتظار متتالية تلقائية</strong>: تابع انتقال كل فيديو من <code>Waiting</code> ← إلى <code>Done</code> لحظيًا مع عرض السرعة (FPS) والوقت المتبقي.</li>
+        <li><strong>إعداد موحّد لكل المقاطع</strong>: اختر الصيغة والدقة والجودة مرة واحدة ليتم تطبيقها تلقائيًا على كامل القائمة.</li>
+        <li><strong>إيقاف مؤقت واستئناف وحساب التوفير</strong>: أوقف التحويل مؤقتًا واستأنفه في أي لحظة على الكمبيوتر، واحذف أي مقطع من القائمة، وشاهد إجمالي المساحة الموفّرة عند الانتهاء.</li>
+      </ul>
+    </td>
+    <td width="48%" valign="middle">
+      <img src="assets/screenshots/brevis-batch-queue.png" alt="قائمة تحويل الدفعات بالسحب والإفلات في BREVIS" />
     </td>
   </tr>
 </table>

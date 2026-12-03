@@ -433,6 +433,68 @@
     .feat h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--text); }
     .feat p { font-size: 13.5px; color: var(--muted); }
 
+    /* Batch Drag & Drop Spotlight */
+    .batch-spotlight {
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(10, 132, 255, 0.14), transparent 55%),
+        var(--bg-card);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 72px;
+    }
+    .batch-copy { min-width: 0; }
+    .batch-copy h2 {
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .batch-copy > p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .batch-steps { display: flex; flex-direction: column; gap: 11px; }
+    .batch-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+    .batch-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(10, 132, 255, 0.2);
+      color: #5bb4ff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .batch-step strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .batch-step span { font-size: 13px; color: var(--muted); }
+    .batch-visual { min-width: 0; }
+    .batch-visual img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 28px;
@@ -446,6 +508,7 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .platforms-grid { grid-template-columns: 1fr; }
+      .batch-spotlight { grid-template-columns: 1fr; padding: 20px; }
       .gallery, .features { grid-template-columns: 1fr; }
       .desktop-frame { width: 100%; }
       .phone-frame {
@@ -469,6 +532,7 @@
         </a>
         <div class="nav-links">
           <a href="#platforms" data-en="Platforms" data-ar="الأنظمة">Platforms</a>
+          <a href="#batch" data-en="Batch Drop" data-ar="تحويل الدفعات">Batch Drop</a>
           <a href="#gallery" data-en="Interface" data-ar="الواجهة">Interface</a>
           <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
           <a href="https://github.com/ahmedfangary1/BREVIS-App/releases" data-en="Releases" data-ar="الإصدارات">Releases</a>
@@ -487,8 +551,8 @@
       <br />
       <img src="assets/Brevis.png" class="hero-logo" alt="BREVIS Logo" />
       <h1 data-en="One Video Studio. Every Screen." data-ar="استوديو فيديو واحد. لكل الشاشات.">One Video Studio. Every Screen.</h1>
-      <p data-en="An Apple-inspired hardware-accelerated video converter crafted by Ahmed Fangary — running natively across Windows, macOS, Linux, and Android with one unified minimal experience." data-ar="محوّل فيديو فائق السرعة مستوحى من تصميم أبل، من تطوير Ahmed Fangary — يعمل بكفاءة أصلية على أنظمة Windows و macOS و Linux و Android بنفس التجربة الهادئة والموحدة.">
-        An Apple-inspired hardware-accelerated video converter crafted by Ahmed Fangary — running natively across Windows, macOS, Linux, and Android with one unified minimal experience.
+      <p data-en="An Apple-inspired hardware video converter by Ahmed Fangary — drag & drop multiple clips or entire folders at once across Windows, macOS, Linux, and Android." data-ar="محوّل فيديو سريع مستوحى من تصميم أبل، من تطوير Ahmed Fangary — اسحب وأفلت أكثر من مقطع أو مجلد كامل دفعة واحدة على أنظمة Windows و macOS و Linux و Android.">
+        An Apple-inspired hardware video converter by Ahmed Fangary — drag &amp; drop multiple clips or entire folders at once across Windows, macOS, Linux, and Android.
       </p>
 
       <div class="os-strip" role="tablist" aria-label="Select Platform">
@@ -656,6 +720,45 @@
             </a>
           </div>
           <div class="plat-note" data-en="Install APK • Outputs saved cleanly to Movies/BREVIS" data-ar="ثبّت ملف APK • تُحفظ الفيديوهات في مجلد Movies/BREVIS">Install APK • Outputs saved cleanly to Movies/BREVIS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch Drag & Drop Spotlight -->
+    <section id="batch">
+      <div class="batch-spotlight">
+        <div class="batch-copy">
+          <span class="sec-kicker" data-en="BATCH DRAG & DROP QUEUE" data-ar="السحب والإفلات بالدفعة">BATCH DRAG &amp; DROP QUEUE</span>
+          <h2 data-en="Drop Multiple Videos at Once. Let BREVIS Handle the Queue." data-ar="اسحب وأفلت أكثر من مقطع دفعة واحدة.">Drop Multiple Videos at Once. Let BREVIS Handle the Queue.</h2>
+          <p data-en="No converting files one by one. Drag dozens of clips — or entire folders — straight onto the window and export them sequentially with one unified preset." data-ar="لا حاجة لتحويل كل فيديو بمفرده. اسحب وأفلت عشرات المقاطع أو مجلدات كاملة دفعة واحدة ليقوم BREVIS بتحويلها بالترتيب تلقائياً.">
+            No converting files one by one. Drag dozens of clips — or entire folders — straight onto the window and export them sequentially with one unified preset.
+          </p>
+          <div class="batch-steps">
+            <div class="batch-step">
+              <div class="batch-num">1</div>
+              <div>
+                <strong data-en="Drop Multiple Clips or Whole Folders" data-ar="إفلات عدة مقاطع أو مجلدات كاملة">Drop Multiple Clips or Whole Folders</strong>
+                <span data-en="Works seamlessly from Windows Explorer, macOS Finder, Linux Files, and Android multi-select picker." data-ar="يدعم السحب المباشر على الكمبيوتر واختيار أكثر من فيديو دفعة واحدة على أندرويد.">Works seamlessly from Windows Explorer, macOS Finder, Linux Files, and Android multi-select picker.</span>
+              </div>
+            </div>
+            <div class="batch-step">
+              <div class="batch-num">2</div>
+              <div>
+                <strong data-en="Smart Sequential Queue (Waiting → Done)" data-ar="قائمة انتظار ذكية تلقائية (Waiting → Done)">Smart Sequential Queue (Waiting → Done)</strong>
+                <span data-en="Monitor every file status live, remove items anytime, or Pause / Resume batch exports on desktop." data-ar="تابع حالة كل ملف لحظياً مع إمكانية حذف أي مقطع أو إيقاف التحويل مؤقتاً واستئنافه على الكمبيوتر.">Monitor every file status live, remove items anytime, or Pause / Resume batch exports on desktop.</span>
+              </div>
+            </div>
+            <div class="batch-step">
+              <div class="batch-num">3</div>
+              <div>
+                <strong data-en="Unified Settings & Total Space Saved" data-ar="إعداد موحّد وحساب إجمالي المساحة الموفّرة">Unified Settings &amp; Total Space Saved</strong>
+                <span data-en="One click applies your target format & RF quality across all queued videos, showing total MB/GB saved when done." data-ar="تطبيق صيغتك وجودتك على كل القائمة بضغطة زر مع حساب إجمالي المساحة التي تم توفيرها بعد الانتهاء.">One click applies your target format &amp; RF quality across all queued videos, showing total MB/GB saved when done.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="batch-visual">
+          <img src="assets/screenshots/brevis-batch-queue.png" alt="BREVIS Multi-Clip Batch Queue" />
         </div>
       </div>
     </section>

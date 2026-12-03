@@ -6,7 +6,7 @@
 
 <p align="center">
   A fast, Apple-inspired hardware-accelerated video converter crafted by <strong>Ahmed Fangary</strong>.<br />
-  Runs natively across <strong>Windows, macOS, Linux &amp; Android</strong> with one unified, distraction-free experience.
+  Drag &amp; drop <strong>multiple videos or entire folders at once</strong> across <strong>Windows, macOS, Linux &amp; Android</strong>.
 </p>
 
 <p align="center">
@@ -107,6 +107,29 @@ Every platform build connects the clean BREVIS workspace directly to its **nativ
       <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk"><strong>Android App (.apk)</strong></a>
       <br />
       <code>4.8 MB</code>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Drag &amp; Drop Multiple Clips at Once — Batch Queue
+
+No converting clips one by one — **drag dozens of videos or entire folders straight onto BREVIS** and convert everything sequentially in one click:
+
+<table>
+  <tr>
+    <td width="48%" valign="middle">
+      <img src="assets/screenshots/brevis-batch-queue.png" alt="BREVIS Multi-Clip Drag and Drop Batch Queue" />
+    </td>
+    <td width="52%" valign="middle">
+      <strong>Built for Bulk Video Conversion:</strong>
+      <ul>
+        <li><strong>Multi-File &amp; Folder Drag-and-Drop</strong>: Drop multiple videos or full folders directly onto the workspace (Windows, macOS &amp; Linux), or multi-select clips on Android.</li>
+        <li><strong>Automatic Sequential Queue</strong>: Watch every item move cleanly from <code>Waiting</code> → <code>Done</code> with live progress, FPS &amp; ETA.</li>
+        <li><strong>One Preset for the Entire Batch</strong>: Choose your target resolution, format, audio, or RF quality once and apply it automatically across every clip in the queue.</li>
+        <li><strong>Pause, Resume &amp; Space Saved</strong>: Pause/resume batch runs anytime on desktop, reorder or remove queued clips, and view total MB/GB saved when finished.</li>
+      </ul>
     </td>
   </tr>
 </table>
