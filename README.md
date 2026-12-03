@@ -24,27 +24,27 @@
     <img src="assets/download-btn.png" height="54" alt="Download BREVIS Installer (.exe)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.1.zip">
     <img src="assets/download-zip-btn.png" height="54" alt="Download BREVIS Portable (.zip)" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-macOS.dmg">
     <img src="assets/download-macos-btn.png" height="54" alt="Download BREVIS for macOS (.dmg)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.0_amd64.deb">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.1_amd64.deb">
     <img src="assets/download-linux-deb-btn.png" height="54" alt="Download BREVIS 1-Click Installer for Linux (.deb)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Android.apk">
     <img src="assets/download-android-btn.png" height="54" alt="Download BREVIS for Android (.apk)" />
   </a>
 </p>
 
 <p align="center">
-  <strong>v1.0.0</strong> • Windows • macOS • Linux • Android •
+  <strong>v1.0.1</strong> • Windows • macOS • Linux • Android •
   <a href="https://ahmedfangary1.github.io/BREVIS-App/">Official Website</a> •
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases">All Releases</a> •
   <a href="LEGAL_BREVIS.txt">Ownership &amp; Copyright</a>
@@ -73,7 +73,7 @@ Every platform build connects the clean BREVIS workspace directly to its **nativ
       <br /><br />
       <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe"><strong>Installer (.exe)</strong></a> • <code>34.1 MB</code>
       <br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip"><strong>Portable (.zip)</strong></a> • <code>42.0 MB</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.1.zip"><strong>Portable (.zip)</strong></a> • <code>42.0 MB</code>
     </td>
     <td width="25%" valign="top">
       <strong>macOS</strong>
@@ -82,7 +82,7 @@ Every platform build connects the clean BREVIS workspace directly to its **nativ
       <br /><br />
       Hardware <strong>Apple VideoToolbox</strong> (H.264 / HEVC), ProRes 422 <code>.mov</code>, Intel &amp; Apple Silicon (Rosetta 2).
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg"><strong>Disk Image (.dmg)</strong></a>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-macOS.dmg"><strong>Disk Image (.dmg)</strong></a>
       <br />
       <code>15.7 MB</code>
     </td>
@@ -93,9 +93,9 @@ Every platform build connects the clean BREVIS workspace directly to its **nativ
       <br /><br />
       1-Click <code>.deb</code> installer (Ubuntu/Mint/Debian), bundled <strong>FFmpeg</strong>, <strong>NVENC / QSV / VAAPI</strong> &amp; <code>install.sh</code>.
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.0_amd64.deb"><strong>Installer (.deb)</strong></a> • <code>80.3 MB</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.1_amd64.deb"><strong>Installer (.deb)</strong></a> • <code>80.3 MB</code>
       <br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz"><strong>Bundle (.tar.gz)</strong></a> • <code>102 MB</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Linux-x64.tar.gz"><strong>Bundle (.tar.gz)</strong></a> • <code>102 MB</code>
     </td>
     <td width="25%" valign="top">
       <strong>Android (7.0+)</strong>
@@ -104,7 +104,7 @@ Every platform build connects the clean BREVIS workspace directly to its **nativ
       <br /><br />
       Touch-first dark &amp; light UI with hardware H.264/HEVC scaling, trim, mute &amp; direct export to <code>Movies/BREVIS</code>.
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk"><strong>Android App (.apk)</strong></a>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Android.apk"><strong>Android App (.apk)</strong></a>
       <br />
       <code>4.8 MB</code>
     </td>
@@ -166,6 +166,7 @@ No converting clips one by one — **drag dozens of videos or entire folders str
 - **Live Frame Previews**: Instant thumbnail frame stepping (`<` `>`), resolution/duration/size badges, inline renaming, and output folder picker.
 - **Hardware-First Speed**: Automatic detection for **NVENC**, **QuickSync**, **Apple VideoToolbox**, **VAAPI**, and **Android MediaCodec**, with automatic CPU fallback (`x264`, `x265`, `SVT-AV1`).
 - **Sequential Batch Queue**: Drag &amp; drop multiple videos or folders, track FPS &amp; ETA live, pause/resume/stop on desktop, and view total storage saved.
+- **Exact Original &amp; Reel Dimensions by Default**: Vertical Reels (`1080×1920`), square clips, and custom resolutions compress at their exact original size automatically — and optional downscaling preserves vertical orientation.
 - **Essential Controls &amp; More Options**: Container (`MP4 / MOV / MKV`), Resolution (`Orig / 4K / 1080p / 720p`), Quality slider (`RF 14–34`), Audio (`AAC / Original / Mute`), Subtitles (`Off / Auto / SRT` soft or burn-in), Start/End trim, Deinterlace, and Auto Crop.
 - **100% Local &amp; Private**: Everything encodes offline directly on your own hardware — no cloud uploads, no accounts, and no watermarks.
 
@@ -175,27 +176,27 @@ No converting clips one by one — **drag dozens of videos or entire folders str
 
 | Preset | Format | Target Resolution | Encoder / Platform Support |
 | :--- | :--- | :--- | :--- |
-| **Fast 1080p** | `MP4` | `1080p` | Hardware GPU (`NVENC` / `QSV` / `VideoToolbox` / `MediaCodec`) |
-| **Mac 4K** | `MP4` | `4K` | `HEVC` (`NVENC` / `QSV` / `VideoToolbox` / `x265` / Android `HEVC`) |
+| **Fast** | `MP4` | `Original` | Hardware GPU (`NVENC` / `QSV` / `VideoToolbox` / `MediaCodec`) |
+| **Mac HEVC** | `MP4` | `Original` | `HEVC` (`NVENC` / `QSV` / `VideoToolbox` / `x265` / Android `HEVC`) |
 | **Universal** | `MP4` | `Original` | Wide device compatibility (`H.264`) across all 4 platforms |
-| **Web Share** | `MP4` | `720p` | Compact file size (`RF 26`) across all 4 platforms |
+| **Web Share** | `MP4` | `720p` | Compact file size (`RF 26`, orientation-safe for Reels) |
 | **ProRes** | `MOV` | `Original` | Apple ProRes 422 (`yuv422p10le`) — Windows / macOS / Linux |
-| **4K AV1** | `MP4` | `4K` | `AV1` (`QSV` / `SVT-AV1`) — Windows / macOS / Linux |
+| **AV1** | `MP4` | `Original` | `AV1` (`QSV` / `SVT-AV1`) — Windows / macOS / Linux |
 
 ---
 
 ## Quick Install Guide
 
-- **Windows (`x64`)**: Run **`Brevis-Setup.exe`** for the Arabic/English setup wizard, or extract **`Brevis-Portable-v1.0.0.zip`** and open **`Brevis.exe`**.
-- **macOS**: Open **`Brevis-v1.0.0-macOS.dmg`** and drag **BREVIS** into **Applications** (if Gatekeeper asks on first open, right-click → **Open**).
+- **Windows (`x64`)**: Run **`Brevis-Setup.exe`** for the Arabic/English setup wizard, or extract **`Brevis-Portable-v1.0.1.zip`** and open **`Brevis.exe`**.
+- **macOS**: Open **`Brevis-v1.0.1-macOS.dmg`** and drag **BREVIS** into **Applications** (if Gatekeeper asks on first open, right-click → **Open**).
 - **Linux (`x64`)**:
-  - **1-Click GUI Install (Ubuntu / Mint / Debian)**: Download **`brevis_1.0.0_amd64.deb`** and double-click to install with one button.
+  - **1-Click GUI Install (Ubuntu / Mint / Debian)**: Download **`brevis_1.0.1_amd64.deb`** and double-click to install with one button.
   - **Or One-Line Universal Install (All Distros)**:
     ```bash
     curl -fsSL https://ahmedfangary1.github.io/BREVIS-App/install.sh | bash
     ```
-  - **Portable Archive**: Extract `Brevis-v1.0.0-Linux-x64.tar.gz` and run `./Brevis/install.sh` (or `./Brevis/Brevis`).
-- **Android (`7.0+`)**: Open **`Brevis-v1.0.0-Android.apk`**, allow installation when prompted, pick your videos, and find finished exports directly inside **`Movies/BREVIS`**.
+  - **Portable Archive**: Extract `Brevis-v1.0.1-Linux-x64.tar.gz` and run `./Brevis/install.sh` (or `./Brevis/Brevis`).
+- **Android (`7.0+`)**: Open **`Brevis-v1.0.1-Android.apk`**, allow installation when prompted, pick your videos, and find finished exports directly inside **`Movies/BREVIS`**.
 
 ---
 
@@ -204,7 +205,7 @@ No converting clips one by one — **drag dozens of videos or entire folders str
 **BREVIS** was created and developed by **Ahmed Fangary**.
 
 - **Developed &amp; Owned By:** Ahmed Fangary
-- **Product Name:** BREVIS (`v1.0.0`)
+- **Product Name:** BREVIS (`v1.0.1`)
 - **Copyright © 2026 Ahmed Fangary. All Rights Reserved.**
 
 See [LEGAL_BREVIS.txt](LEGAL_BREVIS.txt) for complete ownership, restriction, and licensing terms.
