@@ -3,177 +3,749 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BREVIS — Modern Video Converter for Windows, macOS, Linux &amp; Android</title>
+  <title>BREVIS — Video Converter for Windows, macOS, Linux &amp; Android</title>
   <link rel="icon" href="assets/Brevis.png" />
   <style>
     :root {
-      --bg: #0f1014;
-      --surface: rgba(29, 31, 38, 0.85);
+      --bg: #0b0c10;
+      --bg-elev: rgba(24, 26, 33, 0.78);
+      --bg-card: rgba(26, 28, 36, 0.88);
       --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f5f5f7;
       --muted: #9b9ca6;
-      --accent: #0a84ff;
-      --accent2: #1fa2ff;
+      --subtle: #6e707a;
+      --win: #0a84ff;
+      --mac: #b8c7e0;
+      --linux: #ffb347;
+      --android: #3ddc84;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 130, 75, 0.14), transparent 42%),
-        radial-gradient(circle at 82% 24%, rgba(10, 132, 255, 0.18), transparent 48%),
+        radial-gradient(ellipse 65% 42% at 15% 8%, rgba(10, 132, 255, 0.17), transparent),
+        radial-gradient(ellipse 55% 40% at 85% 12%, rgba(255, 130, 75, 0.12), transparent),
+        radial-gradient(ellipse 60% 45% at 50% 60%, rgba(61, 220, 132, 0.06), transparent),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
     }
-    .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 22px 72px; }
+
+    /* Top Glass Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      margin-bottom: 44px;
+    }
     nav {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(20, 22, 28, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
-    .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-    .nav-brand img { width: 32px; height: 32px; }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16.5px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .lang-btn:hover { border-color: var(--accent); }
-    .hero { text-align: center; max-width: 820px; margin: 0 auto 38px; }
-    .hero-logo { width: 88px; height: 88px; margin-bottom: 14px; filter: drop-shadow(0 12px 28px rgba(10,132,255,0.35)); }
-    .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
-    .hero p { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 11px; justify-content: center; margin-bottom: 11px; }
-    .cta-platforms { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+    .lang-btn:hover { border-color: var(--win); background: rgba(10, 132, 255, 0.14); }
+
+    /* Hero */
+    .hero { text-align: center; max-width: 840px; margin: 0 auto 44px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #d7dae2;
+      margin-bottom: 18px;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 10px #30d158;
+    }
+    .hero-logo {
+      width: 82px;
+      height: 82px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 14px 32px rgba(10, 132, 255, 0.38));
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 30%, #a9b4c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    /* 4-OS Interactive Selector Pill Bar */
+    .os-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .os-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .os-tab svg { width: 16px; height: 16px; }
+    .os-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .os-tab.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Dynamic Featured CTA Box */
+    .hero-cta-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 11px; justify-content: center; }
     .btn {
-      display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 14px;
-      text-decoration: none; font-weight: 700; font-size: 14.5px; transition: transform 0.15s, border-color 0.15s;
-    }
-    .btn-sm {
-      padding: 10px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      cursor: pointer;
     }
     .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
     .btn-primary {
       background: linear-gradient(180deg, #1b99ff 0%, #0066e6 100%);
-      color: #fff; box-shadow: 0 10px 26px rgba(10,132,255,0.35);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(10, 132, 255, 0.36);
     }
     .btn-secondary {
-      background: var(--surface); color: var(--text); border: 1px solid rgba(56,162,255,0.45);
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
     }
-    .btn-mac {
-      background: var(--surface); color: var(--text); border: 1px solid rgba(168,199,250,0.42);
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.32); }
+    .hero-subline {
+      font-size: 13px;
+      color: var(--subtle);
     }
-    .btn-linux {
-      background: var(--surface); color: var(--text); border: 1px solid rgba(255,179,71,0.42);
+
+    /* Desktop + Mobile Dual Mockup Showcase */
+    .dual-showcase {
+      position: relative;
+      margin: 0 auto 76px;
+      padding-bottom: 24px;
     }
-    .btn-android {
-      background: var(--surface); color: var(--text); border: 1px solid rgba(61,220,132,0.42);
+    .desktop-frame {
+      width: 92%;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: #14161c;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
     }
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-    .meta-line { font-size: 13px; color: var(--muted); }
-    .hero-shot {
-      width: 100%; border-radius: 18px; border: 1px solid var(--border);
-      box-shadow: 0 28px 80px rgba(0,0,0,0.55); margin-bottom: 48px;
+    [dir="rtl"] .desktop-frame { margin-right: 0; margin-left: auto; }
+    .desktop-frame img { width: 100%; display: block; }
+    .phone-frame {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 24%;
+      min-width: 190px;
+      max-width: 255px;
+      padding: 8px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, #323644 0%, #14171f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
     }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+    [dir="rtl"] .phone-frame { right: auto; left: 0; }
+    .phone-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+    }
+    .phone-tag {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(20, 24, 31, 0.95);
+      border: 1px solid rgba(61, 220, 132, 0.45);
+      color: #6ee7a8;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38a2ff;
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 3.3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* 4-Platform Grid */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 72px;
+    }
+    .plat-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px;
+      min-width: 0;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    section[id] { scroll-margin-top: 92px; }
+    .plat-card:hover { transform: translateY(-3px); }
+    .plat-card.win:hover { border-color: rgba(10, 132, 255, 0.5); }
+    .plat-card.mac:hover { border-color: rgba(184, 199, 224, 0.45); }
+    .plat-card.linux:hover { border-color: rgba(255, 179, 71, 0.48); }
+    .plat-card.android:hover { border-color: rgba(61, 220, 132, 0.48); }
+    .plat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .plat-id { display: flex; align-items: center; gap: 12px; }
+    .plat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .plat-icon svg { width: 22px; height: 22px; }
+    .plat-card.win .plat-icon { background: rgba(10, 132, 255, 0.14); color: #38a2ff; }
+    .plat-card.mac .plat-icon { background: rgba(184, 199, 224, 0.13); color: #e5eaf4; }
+    .plat-card.linux .plat-icon { background: rgba(255, 179, 71, 0.14); color: #ffb347; }
+    .plat-card.android .plat-icon { background: rgba(61, 220, 132, 0.14); color: #3ddc84; }
+    .plat-title h3 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+    .plat-title span { font-size: 12.5px; color: var(--muted); }
+    .plat-size {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .engine-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #d6dae5;
+      width: fit-content;
+    }
+    .plat-desc { font-size: 13.8px; color: var(--muted); }
+    .plat-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .plat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .plat-card.win .plat-btn-main { background: linear-gradient(180deg, #1b99ff 0%, #0066e6 100%); border-color: transparent; }
+    .plat-card.mac .plat-btn-main { background: rgba(184, 199, 224, 0.16); border-color: rgba(184, 199, 224, 0.42); }
+    .plat-card.linux .plat-btn-main { background: rgba(255, 179, 71, 0.16); border-color: rgba(255, 179, 71, 0.42); color: #ffd494; }
+    .plat-card.android .plat-btn-main { background: rgba(61, 220, 132, 0.16); border-color: rgba(61, 220, 132, 0.42); color: #8ff0b8; }
+    .plat-btn:hover { filter: brightness(1.12); }
+    .plat-note {
+      font-size: 12px;
+      color: var(--subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(0, 0, 0, 0.26);
+      padding: 7px 11px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 72px;
+    }
     .gal-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      text-align: center;
     }
-    .gal-card img { width: 100%; border-radius: 10px; margin-bottom: 8px; }
+    .gal-card img { width: 100%; border-radius: 10px; margin-bottom: 9px; display: block; }
     .gal-card span { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+
+    /* Features Bento */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 64px;
+    }
     .feat {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
     }
-    .feat h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+    .feat-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(10, 132, 255, 0.14);
+      color: #38a2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .feat-ico svg { width: 18px; height: 18px; }
+    .feat h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--text); }
     .feat p { font-size: 13.5px; color: var(--muted); }
+
     footer {
-      border-top: 1px solid var(--border); padding-top: 24px; text-align: center; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
     }
-    footer a { color: var(--accent2); text-decoration: none; }
-    @media (max-width: 780px) {
-      .hero h1 { font-size: 32px; }
+    footer a { color: #38a2ff; text-decoration: none; margin: 0 6px; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .platforms-grid { grid-template-columns: 1fr; }
       .gallery, .features { grid-template-columns: 1fr; }
+      .desktop-frame { width: 100%; }
+      .phone-frame {
+        position: static;
+        margin: 22px auto 0;
+        width: 220px;
+        text-align: center;
+      }
+      .phone-tag { position: static; transform: none; display: inline-block; margin-bottom: 8px; }
+      .plat-note { white-space: normal; word-break: break-word; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <nav>
-      <div class="nav-brand">
-        <img src="assets/Brevis.png" alt="BREVIS" />
-        <span>BREVIS</span>
-      </div>
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
-    </nav>
+    <div class="nav-wrap">
+      <nav>
+        <a class="nav-brand" href="#">
+          <img src="assets/Brevis.png" alt="BREVIS" />
+          <span>BREVIS</span>
+        </a>
+        <div class="nav-links">
+          <a href="#platforms" data-en="Platforms" data-ar="الأنظمة">Platforms</a>
+          <a href="#gallery" data-en="Interface" data-ar="الواجهة">Interface</a>
+          <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
+          <a href="https://github.com/ahmedfangary1/BREVIS-App/releases" data-en="Releases" data-ar="الإصدارات">Releases</a>
+        </div>
+        <div class="nav-actions">
+          <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
+        </div>
+      </nav>
+    </div>
 
     <section class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span data-en="v1.0.0 • One App. Four Platforms." data-ar="الإصدار 1.0.0 • برنامج واحد يعمل على 4 أنظمة">v1.0.0 • One App. Four Platforms.</span>
+      </div>
+      <br />
       <img src="assets/Brevis.png" class="hero-logo" alt="BREVIS Logo" />
-      <h1 data-en="BREVIS" data-ar="BREVIS — محوّل الفيديو العصري">BREVIS</h1>
-      <p data-en="A clean, modern Apple-inspired video converter for Windows, macOS, Linux & Android — created by Ahmed Fangary and powered by Brevis.Engine, VideoToolbox / FFmpeg, and Android MediaCodec." data-ar="محوّل فيديو سريع وبسيط لأنظمة Windows و macOS و Linux و Android مستوحى من تصميم أبل، من تطوير Ahmed Fangary ويعمل بمحرك Brevis.Engine و VideoToolbox و Android MediaCodec.">
-        A clean, modern Apple-inspired video converter for Windows, macOS, Linux &amp; Android — created by Ahmed Fangary and powered by Brevis.Engine, VideoToolbox / FFmpeg, and Android MediaCodec.
+      <h1 data-en="One Video Studio. Every Screen." data-ar="استوديو فيديو واحد. لكل الشاشات.">One Video Studio. Every Screen.</h1>
+      <p data-en="An Apple-inspired hardware-accelerated video converter crafted by Ahmed Fangary — running natively across Windows, macOS, Linux, and Android with one unified minimal experience." data-ar="محوّل فيديو فائق السرعة مستوحى من تصميم أبل، من تطوير Ahmed Fangary — يعمل بكفاءة أصلية على أنظمة Windows و macOS و Linux و Android بنفس التجربة الهادئة والموحدة.">
+        An Apple-inspired hardware-accelerated video converter crafted by Ahmed Fangary — running natively across Windows, macOS, Linux, and Android with one unified minimal experience.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe">
-          <span data-en="⬇ Windows Installer (.exe)" data-ar="⬇ مثبّت ويندوز (.exe)">⬇ Windows Installer (.exe)</span>
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip">
-          <span data-en="📦 Windows Portable (.zip)" data-ar="📦 نسخة ويندوز المحمولة (.zip)">📦 Windows Portable (.zip)</span>
-        </a>
+
+      <div class="os-strip" role="tablist" aria-label="Select Platform">
+        <button class="os-tab active" data-os="windows" onclick="selectOs('windows')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4v7H3v-5.9zm8.6-1.3L21 3v8.4h-9.4V4.2zM3 12.6h7.5v7L3 18.5v-5.9zm8.6 0H21V21l-9.4-1.3v-7.1z"/></svg>
+          <span>Windows</span>
+        </button>
+        <button class="os-tab" data-os="macos" onclick="selectOs('macos')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <span>macOS</span>
+        </button>
+        <button class="os-tab" data-os="linux" onclick="selectOs('linux')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Linux</span>
+        </button>
+        <button class="os-tab" data-os="android" onclick="selectOs('android')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          <span>Android</span>
+        </button>
       </div>
-      <div class="cta-platforms">
-        <a class="btn btn-sm btn-mac" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg">
-          <svg viewBox="0 0 24 24" fill="#e5e7eb"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          <span data-en="macOS (.dmg)" data-ar="ماك (.dmg)">macOS (.dmg)</span>
-        </a>
-        <a class="btn btn-sm btn-linux" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span data-en="Linux x64 (.tar.gz)" data-ar="لينكس x64 (.tar.gz)">Linux x64 (.tar.gz)</span>
-        </a>
-        <a class="btn btn-sm btn-android" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk">
-          <svg viewBox="0 0 24 24" fill="#3ddc84"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-          <span data-en="Android (.apk)" data-ar="أندرويد (.apk)">Android (.apk)</span>
-        </a>
-      </div>
-      <div class="meta-line" data-en="v1.0.0 • Windows 10/11 • macOS • Linux x64 • Android 7+" data-ar="الإصدار 1.0.0 • ويندوز 10/11 • ماك • لينكس x64 • أندرويد 7+">
-        v1.0.0 • Windows 10/11 • macOS • Linux x64 • Android 7+
+
+      <div class="hero-cta-panel">
+        <div class="cta-row">
+          <a id="primaryCta" class="btn btn-primary" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="primaryCtaText">Download for Windows (.exe • 34.1 MB)</span>
+          </a>
+          <a id="secondaryCta" class="btn btn-secondary" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip">
+            <span id="secondaryCtaText">Portable (.zip • 42.0 MB)</span>
+          </a>
+          <a class="btn btn-secondary" href="#platforms">
+            <span data-en="All 4 Platforms ↓" data-ar="جميع الأنظمة الأربعة ↓">All 4 Platforms ↓</span>
+          </a>
+        </div>
+        <div id="heroOsSubline" class="hero-subline">
+          Windows 10 / 11 (64-bit) • Powered by Brevis.Engine (NVENC &amp; QuickSync)
+        </div>
       </div>
     </section>
 
-    <img id="mainShot" class="hero-shot" src="assets/screenshots/brevis-workspace-dark.png" alt="BREVIS Interface" />
+    <!-- Desktop + Phone Dual Showcase -->
+    <div class="dual-showcase">
+      <div class="desktop-frame">
+        <img id="mainShot" src="assets/screenshots/brevis-workspace-dark.png" alt="BREVIS Desktop App" />
+      </div>
+      <div class="phone-frame">
+        <div class="phone-tag" data-en="Android MediaCodec" data-ar="نسخة أندرويد">Android MediaCodec</div>
+        <img src="assets/screenshots/brevis-mobile-android.png" alt="BREVIS Android App" />
+      </div>
+    </div>
 
-    <section class="gallery">
-      <div class="gal-card">
-        <img src="assets/screenshots/brevis-home-dark.png" alt="Welcome" />
-        <span data-en="Welcome & Drop Zone" data-ar="شاشة البداية وإسقاط الفيديو">Welcome &amp; Drop Zone</span>
+    <!-- Dedicated 4-Platform Download Section -->
+    <section id="platforms">
+      <div class="sec-head">
+        <span class="sec-kicker" data-en="MULTI-PLATFORM SUITE" data-ar="متعدد المنصات">MULTI-PLATFORM SUITE</span>
+        <h2 data-en="Built for Desktop & Mobile. Ready Everywhere." data-ar="مصمم لأجهزة الكمبيوتر والهواتف. جاهز في كل مكان.">Built for Desktop &amp; Mobile. Ready Everywhere.</h2>
+        <p data-en="Choose your operating system below — every build uses native hardware acceleration tailored specifically for your device." data-ar="اختر نظام التشغيل المناسب لك بالأسفل — كل نسخة مصممة للاستفادة من تسريع العتاد الفعلي على جهازك.">
+          Choose your operating system below — every build uses native hardware acceleration tailored specifically for your device.
+        </p>
       </div>
-      <div class="gal-card">
-        <img src="assets/screenshots/brevis-workspace-light.png" alt="Light Theme" />
-        <span data-en="macOS Light Appearance" data-ar="الوضع الفاتح الأنيق">macOS Light Appearance</span>
-      </div>
-      <div class="gal-card">
-        <img src="assets/screenshots/brevis-workspace-ar.png" alt="Arabic RTL" />
-        <span data-en="Arabic RTL Interface" data-ar="الواجهة العربية RTL">Arabic RTL Interface</span>
+
+      <div class="platforms-grid">
+        <!-- Windows Card -->
+        <div class="plat-card win">
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4v7H3v-5.9zm8.6-1.3L21 3v8.4h-9.4V4.2zM3 12.6h7.5v7L3 18.5v-5.9zm8.6 0H21V21l-9.4-1.3v-7.1z"/></svg>
+              </div>
+              <div class="plat-title">
+                <h3>Windows 10 / 11</h3>
+                <span data-en="64-bit Desktop (Installer & Portable)" data-ar="كمبيوتر 64 بت (مثبّت أو نسخة محمولة)">64-bit Desktop (Installer &amp; Portable)</span>
+              </div>
+            </div>
+            <span class="plat-size">34.1 / 42.0 MB</span>
+          </div>
+          <span class="engine-badge" data-en="Engine: Brevis.Engine (.NET 8) • NVENC & QuickSync" data-ar="المحرك: Brevis.Engine (.NET 8) • تسريع NVENC و QuickSync">Engine: Brevis.Engine (.NET 8) • NVENC &amp; QuickSync</span>
+          <p class="plat-desc" data-en="Full desktop studio with Windows 11 rounded corners, folder drag-and-drop, SRT subtitle burn-in, Apple ProRes 422, and pause/resume queue control." data-ar="نسخة سطح مكتب متكاملة بزوايا ويندوز 11 الدائرية، وسحب المجلدات، وحرق ترجمات SRT، وتصدير ProRes 422.">
+            Full desktop studio with Windows 11 rounded corners, folder drag-and-drop, SRT subtitle burn-in, Apple ProRes 422, and pause/resume queue control.
+          </p>
+          <div class="plat-actions">
+            <a class="plat-btn plat-btn-main" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe">
+              <span data-en="⬇ Setup (.exe)" data-ar="⬇ المثبّت (.exe)">⬇ Setup (.exe)</span>
+            </a>
+            <a class="plat-btn" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip">
+              <span data-en="📦 Portable (.zip)" data-ar="📦 محمولة (.zip)">📦 Portable (.zip)</span>
+            </a>
+          </div>
+          <div class="plat-note" data-en="Run Brevis-Setup.exe or extract ZIP & launch Brevis.exe" data-ar="شغّل Brevis-Setup.exe أو فك الضغط وشغّل Brevis.exe">Run Brevis-Setup.exe or extract ZIP &amp; launch Brevis.exe</div>
+        </div>
+
+        <!-- macOS Card -->
+        <div class="plat-card mac">
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              </div>
+              <div class="plat-title">
+                <h3>macOS</h3>
+                <span data-en="Intel & Apple Silicon (via Rosetta 2)" data-ar="أجهزة ماك Intel و Apple Silicon">Intel &amp; Apple Silicon (via Rosetta 2)</span>
+              </div>
+            </div>
+            <span class="plat-size">15.7 MB</span>
+          </div>
+          <span class="engine-badge" data-en="Engine: PosixEngine • Apple VideoToolbox & ProRes" data-ar="المحرك: PosixEngine • تسريع VideoToolbox و ProRes">Engine: PosixEngine • Apple VideoToolbox &amp; ProRes</span>
+          <p class="plat-desc" data-en="Native Cocoa WebKit experience packaged inside a clean .dmg disk image with hardware H.264/HEVC encoding, ProRes 422 .mov export, and Finder reveal." data-ar="تطبيق ماك أنيق داخل ملف .dmg جاهز للتشغيل مع تسريع VideoToolbox وتصدير ProRes 422 وفتح الملفات في Finder.">
+            Native Cocoa WebKit experience packaged inside a clean .dmg disk image with hardware H.264/HEVC encoding, ProRes 422 .mov export, and Finder reveal.
+          </p>
+          <div class="plat-actions">
+            <a class="plat-btn plat-btn-main" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg">
+              <span data-en="⬇ Download for macOS (.dmg)" data-ar="⬇ تحميل للماك (.dmg)">⬇ Download for macOS (.dmg)</span>
+            </a>
+          </div>
+          <div class="plat-note" data-en="Drag BREVIS to Applications • First launch: Right-click → Open" data-ar="اسحب BREVIS إلى Applications • أول فتح: كليك يمين ← Open">Drag BREVIS to Applications • First launch: Right-click → Open</div>
+        </div>
+
+        <!-- Linux Card -->
+        <div class="plat-card linux">
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </div>
+              <div class="plat-title">
+                <h3>Linux (x64)</h3>
+                <span data-en="Ubuntu / Debian / Fedora / Arch" data-ar="أوبونتو / ديبيان / فيدورا / آرتش">Ubuntu / Debian / Fedora / Arch</span>
+              </div>
+            </div>
+            <span class="plat-size">105 MB</span>
+          </div>
+          <span class="engine-badge" data-en="Engine: PosixEngine • NVENC / QSV / VAAPI + FFmpeg" data-ar="المحرك: PosixEngine • دعم NVENC / QSV / VAAPI">Engine: PosixEngine • NVENC / QSV / VAAPI + FFmpeg</span>
+          <p class="plat-desc" data-en="Self-contained GTK / WebKit2 desktop bundle with static FFmpeg & FFprobe included — works offline out of the box with POSIX pause/resume signals." data-ar="حزمة متكاملة لنظام لينكس بواجهة GTK / WebKit2 مع FFmpeg مدمج — تعمل بدون إنترنت فور فك الضغط.">
+            Self-contained GTK / WebKit2 desktop bundle with static FFmpeg &amp; FFprobe included — works offline out of the box with POSIX pause/resume signals.
+          </p>
+          <div class="plat-actions">
+            <a class="plat-btn plat-btn-main" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz">
+              <span data-en="⬇ Download Linux x64 (.tar.gz)" data-ar="⬇ تحميل للينكس (.tar.gz)">⬇ Download Linux x64 (.tar.gz)</span>
+            </a>
+          </div>
+          <div class="plat-note">tar -xzf Brevis-v1.0.0-Linux-x64.tar.gz &amp;&amp; ./Brevis/Brevis</div>
+        </div>
+
+        <!-- Android Card -->
+        <div class="plat-card android">
+          <div class="plat-top">
+            <div class="plat-id">
+              <div class="plat-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              </div>
+              <div class="plat-title">
+                <h3>Android (7.0+)</h3>
+                <span data-en="Lightweight Native APK App" data-ar="تطبيق أندرويد خفيف وفعّال (.apk)">Lightweight Native APK App</span>
+              </div>
+            </div>
+            <span class="plat-size">4.8 MB</span>
+          </div>
+          <span class="engine-badge" data-en="Engine: Jetpack Media3 • Hardware MediaCodec" data-ar="المحرك: Jetpack Media3 • تسريع MediaCodec">Engine: Jetpack Media3 • Hardware MediaCodec</span>
+          <p class="plat-desc" data-en="Touch-optimized dark & light mobile interface for compressing, scaling (4K / 1080p / 720p), trimming, and muting videos directly to your gallery." data-ar="واجهة هاتف مصممة للمس لضغط وتغيير دقة وقص وكتم صوت الفيديوهات وحفظها مباشرة في المعرض.">
+            Touch-optimized dark &amp; light mobile interface for compressing, scaling (4K / 1080p / 720p), trimming, and muting videos directly to your gallery.
+          </p>
+          <div class="plat-actions">
+            <a class="plat-btn plat-btn-main" href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk">
+              <span data-en="⬇ Download Android (.apk)" data-ar="⬇ تحميل للأندرويد (.apk)">⬇ Download Android (.apk)</span>
+            </a>
+          </div>
+          <div class="plat-note" data-en="Install APK • Outputs saved cleanly to Movies/BREVIS" data-ar="ثبّت ملف APK • تُحفظ الفيديوهات في مجلد Movies/BREVIS">Install APK • Outputs saved cleanly to Movies/BREVIS</div>
+        </div>
       </div>
     </section>
 
-    <section class="features">
-      <div class="feat">
-        <h3 data-en="Cross-Platform Hardware Engines" data-ar="محركات عتاد لكل الأنظمة">Cross-Platform Hardware Engines</h3>
-        <p data-en="Custom .NET 8 Brevis.Engine on Windows (NVENC & QuickSync), VideoToolbox / FFmpeg on macOS & Linux, and hardware Media3 MediaCodec on Android." data-ar="محرك Brevis.Engine على ويندوز (NVENC و QuickSync)، و VideoToolbox / FFmpeg على ماك ولينكس، و MediaCodec على أندرويد.">
-          Custom .NET 8 Brevis.Engine on Windows (NVENC &amp; QuickSync), VideoToolbox / FFmpeg on macOS &amp; Linux, and hardware Media3 MediaCodec on Android.
+    <!-- Interface Gallery -->
+    <section id="gallery">
+      <div class="sec-head">
+        <span class="sec-kicker" data-en="CONSISTENT INTERFACE" data-ar="تجربة موحّدة">CONSISTENT INTERFACE</span>
+        <h2 data-en="Dark, Light, English & Arabic RTL" data-ar="وضع داكن وفاتح، عربي وإنجليزي">Dark, Light, English &amp; Arabic RTL</h2>
+        <p data-en="The same clean Apple-inspired layout across your desktop and phone — switch themes and languages instantaneously." data-ar="نفس التصميم البسيط والأنيق عبر الكمبيوتر والهاتف — بدّل المظهر واللغة بضغطة واحدة.">
+          The same clean Apple-inspired layout across your desktop and phone — switch themes and languages instantaneously.
         </p>
       </div>
-      <div class="feat">
-        <h3 data-en="6 One-Click Presets" data-ar="6 إعدادات جاهزة بضغطة واحدة">6 One-Click Presets</h3>
-        <p data-en="Fast 1080p, Mac 4K (HEVC), Universal MP4, Web Share 720p, Apple ProRes 422 (.mov), and 4K AV1 — plus custom RF quality slider & trim." data-ar="سريع 1080p، ماك 4K، شامل MP4، مشاركة ويب 720p، Apple ProRes 422، و 4K AV1 مع منزلق جودة مرئي وقص الفيديو.">
-          Fast 1080p, Mac 4K (HEVC), Universal MP4, Web Share 720p, Apple ProRes 422 (.mov), and 4K AV1 — plus custom RF quality slider &amp; trim.
-        </p>
+      <div class="gallery">
+        <div class="gal-card">
+          <img src="assets/screenshots/brevis-home-dark.png" alt="Welcome" />
+          <span data-en="Welcome & Drop Zone" data-ar="شاشة البداية وإسقاط الفيديو">Welcome &amp; Drop Zone</span>
+        </div>
+        <div class="gal-card">
+          <img src="assets/screenshots/brevis-workspace-light.png" alt="Light Theme" />
+          <span data-en="macOS Light Appearance" data-ar="الوضع الفاتح الأنيق">macOS Light Appearance</span>
+        </div>
+        <div class="gal-card">
+          <img src="assets/screenshots/brevis-workspace-ar.png" alt="Arabic RTL" />
+          <span data-en="Arabic RTL Interface" data-ar="الواجهة العربية RTL">Arabic RTL Interface</span>
+        </div>
       </div>
-      <div class="feat">
-        <h3 data-en="Batch Queue & Subtitles" data-ar="قائمة الدفعات والترجمة">Batch Queue &amp; Subtitles</h3>
-        <p data-en="Drag & drop entire folders, encode sequentially with live ETA/FPS, pause/resume/stop, and embed or burn-in SRT subtitles." data-ar="اسحب مجلدات أو ملفات متعددة للتحويل المتتالي مع إيقاف مؤقت واستئناف ودعم ترجمات SRT مدمجة أو محروقة.">
-          Drag &amp; drop entire folders, encode sequentially with live ETA/FPS, pause/resume/stop, and embed or burn-in SRT subtitles.
-        </p>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="sec-head">
+        <span class="sec-kicker" data-en="CAPABILITIES" data-ar="الإمكانيات">CAPABILITIES</span>
+        <h2 data-en="Everything You Need. Nothing You Don't." data-ar="كل ما تحتاجه للتحويل الاحترافي بدون تعقيد.">Everything You Need. Nothing You Don't.</h2>
+      </div>
+      <div class="features">
+        <div class="feat">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 data-en="Hardware-First Encoding" data-ar="تسريع العتاد أولاً">Hardware-First Encoding</h3>
+          <p data-en="Automatically picks NVENC, QuickSync, VideoToolbox, VAAPI, or MediaCodec for blazing-fast exports without heating your CPU." data-ar="يختار تلقائياً NVENC أو QuickSync أو VideoToolbox أو VAAPI أو MediaCodec لأعلى سرعة ممكنة.">
+            Automatically picks NVENC, QuickSync, VideoToolbox, VAAPI, or MediaCodec for blazing-fast exports without heating your CPU.
+          </p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3 data-en="6 Curated Presets" data-ar="6 إعدادات جاهزة">6 Curated Presets</h3>
+          <p data-en="Fast 1080p, Mac 4K (HEVC), Universal MP4, Web Share 720p, Apple ProRes 422 (.mov), and 4K AV1 with custom RF slider." data-ar="سريع 1080p، ماك 4K، شامل MP4، مشاركة ويب 720p، Apple ProRes 422، و 4K AV1 مع تحكم كامل بالجودة.">
+            Fast 1080p, Mac 4K (HEVC), Universal MP4, Web Share 720p, Apple ProRes 422 (.mov), and 4K AV1 with custom RF slider.
+          </p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </div>
+          <h3 data-en="Sequential Batch Queue" data-ar="قائمة انتظار متتالية">Sequential Batch Queue</h3>
+          <p data-en="Drop entire folders or multiple clips, monitor live FPS & ETA, pause/resume anytime on desktop, and track total saved storage." data-ar="اسحب مجلدات كاملة لمراقبة السرعة والوقت المتبقي لحظياً مع إيقاف مؤقت وحساب المساحة الموفّرة.">
+            Drop entire folders or multiple clips, monitor live FPS &amp; ETA, pause/resume anytime on desktop, and track total saved storage.
+          </p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="8 10 4 12 8 14"/><polyline points="16 10 20 12 16 14"/></svg>
+          </div>
+          <h3 data-en="Live Frame Stepping" data-ar="معاينة الإطارات مباشرة">Live Frame Stepping</h3>
+          <p data-en="Inspect crisp preview frames before encoding, jump forward or backward, and check live resolution & bitrate badges." data-ar="تصفّح لقطات واضحة من الفيديو قبل التحويل وتحقق من الدقة والحجم مباشرة.">
+            Inspect crisp preview frames before encoding, jump forward or backward, and check live resolution &amp; bitrate badges.
+          </p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
+          <h3 data-en="Trim, Crop & Subtitles" data-ar="القص والترجمة والفلاتر">Trim, Crop &amp; Subtitles</h3>
+          <p data-en="Exact start/end trimming, mute or copy audio, soft/hard SRT subtitle burn-in, deinterlace, and automatic black-bar crop." data-ar="قص زمني دقيق بالثواني، كتم أو نسخ الصوت الأصلي، دمج أو حرق ملفات SRT، وإزالة الحواف السوداء.">
+            Exact start/end trimming, mute or copy audio, soft/hard SRT subtitle burn-in, deinterlace, and automatic black-bar crop.
+          </p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 data-en="100% Local & Private" data-ar="معالجة محلية بخصوصية تامة">100% Local &amp; Private</h3>
+          <p data-en="Zero cloud uploads, zero watermarks, zero accounts required — every video stays completely private on your device." data-ar="بدون رفع للسحابة وبدون علامات مائية أو تسجيل دخول — فيديوهاتك تبقى بالكامل على جهازك.">
+            Zero cloud uploads, zero watermarks, zero accounts required — every video stays completely private on your device.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -181,15 +753,92 @@
       <div data-en="Developed & Owned By Ahmed Fangary • © 2026 Ahmed Fangary. All Rights Reserved." data-ar="تطوير وملكية Ahmed Fangary • جميع الحقوق محفوظة © 2026 Ahmed Fangary.">
         Developed &amp; Owned By Ahmed Fangary • © 2026 Ahmed Fangary. All Rights Reserved.
       </div>
-      <div style="margin-top:6px;">
-        <a href="https://github.com/ahmedfangary1/BREVIS-App">GitHub Page</a> •
-        <a href="https://github.com/ahmedfangary1/BREVIS-App/releases">All Releases</a>
+      <div style="margin-top:8px;">
+        <a href="https://github.com/ahmedfangary1/BREVIS-App" data-en="GitHub Repository" data-ar="صفحة المشروع على GitHub">GitHub Repository</a> •
+        <a href="https://github.com/ahmedfangary1/BREVIS-App/releases" data-en="All Releases" data-ar="جميع الإصدارات">All Releases</a> •
+        <a href="https://github.com/ahmedfangary1/BREVIS-App/blob/main/LEGAL_BREVIS.txt" data-en="Ownership & Copyright" data-ar="حقوق الملكية">Ownership &amp; Copyright</a>
       </div>
     </footer>
   </div>
 
   <script>
+    const OS_CONFIG = {
+      windows: {
+        primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe",
+        primaryEn: "Download for Windows (.exe • 34.1 MB)",
+        primaryAr: "تحميل لويندوز (.exe • 34.1 ميجا)",
+        secondaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.0.zip",
+        secondaryEn: "Portable (.zip • 42.0 MB)",
+        secondaryAr: "النسخة المحمولة (.zip • 42.0 ميجا)",
+        subEn: "Windows 10 / 11 (64-bit) • Powered by Brevis.Engine (NVENC & QuickSync)",
+        subAr: "ويندوز 10 و 11 (64 بت) • يعمل بمحرك Brevis.Engine (NVENC و QuickSync)"
+      },
+      macos: {
+        primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-macOS.dmg",
+        primaryEn: "Download for macOS (.dmg • 15.7 MB)",
+        primaryAr: "تحميل لنظام macOS (.dmg • 15.7 ميجا)",
+        secondaryHref: null,
+        subEn: "macOS (Intel & Apple Silicon via Rosetta 2) • Apple VideoToolbox & ProRes 422",
+        subAr: "نظام macOS (Intel و Apple Silicon) • تسريع VideoToolbox و ProRes 422"
+      },
+      linux: {
+        primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Linux-x64.tar.gz",
+        primaryEn: "Download for Linux x64 (.tar.gz • 105 MB)",
+        primaryAr: "تحميل لنظام Linux x64 (.tar.gz • 105 ميجا)",
+        secondaryHref: null,
+        subEn: "Linux x64 (GTK / WebKit2) • Includes bundled FFmpeg, NVENC, QSV & VAAPI",
+        subAr: "لينكس x64 (GTK / WebKit2) • يشمل FFmpeg مدمج ودعم NVENC و QSV و VAAPI"
+      },
+      android: {
+        primaryHref: "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.0-Android.apk",
+        primaryEn: "Download for Android (.apk • 4.8 MB)",
+        primaryAr: "تحميل لتطبيق Android (.apk • 4.8 ميجا)",
+        secondaryHref: null,
+        subEn: "Android 7.0+ • Hardware Media3 MediaCodec • Saves straight to Movies/BREVIS",
+        subAr: "أندرويد 7.0+ • تسريع Media3 MediaCodec • يحفظ مباشرة في Movies/BREVIS"
+      }
+    };
+
     let lang = "en";
+    let currentOs = "windows";
+
+    function detectOs() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      if (ua.includes("android")) return "android";
+      if (ua.includes("mac os") || ua.includes("macintosh")) return "macos";
+      if (ua.includes("linux") && !ua.includes("android")) return "linux";
+      return "windows";
+    }
+
+    function updateOsHero() {
+      const cfg = OS_CONFIG[currentOs];
+      const suffix = lang === "ar" ? "Ar" : "En";
+      document.querySelectorAll(".os-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.os === currentOs);
+      });
+      const pBtn = document.getElementById("primaryCta");
+      const pTxt = document.getElementById("primaryCtaText");
+      const sBtn = document.getElementById("secondaryCta");
+      const sTxt = document.getElementById("secondaryCtaText");
+      const sub = document.getElementById("heroOsSubline");
+
+      pBtn.href = cfg.primaryHref;
+      pTxt.textContent = cfg["primary" + suffix];
+      if (cfg.secondaryHref) {
+        sBtn.style.display = "inline-flex";
+        sBtn.href = cfg.secondaryHref;
+        sTxt.textContent = cfg["secondary" + suffix];
+      } else {
+        sBtn.style.display = "none";
+      }
+      sub.textContent = cfg["sub" + suffix];
+    }
+
+    function selectOs(os) {
+      currentOs = os;
+      updateOsHero();
+    }
+
     function toggleLang() {
       lang = lang === "en" ? "ar" : "en";
       document.documentElement.lang = lang;
@@ -201,7 +850,11 @@
       document.querySelectorAll("[data-en]").forEach((el) => {
         el.textContent = el.getAttribute("data-" + lang);
       });
+      updateOsHero();
     }
+
+    currentOs = detectOs();
+    updateOsHero();
   </script>
 </body>
 </html>
