@@ -1,28 +1,30 @@
 {
-  "latestVersion": "1.0.1",
-  "minRequiredVersion": "1.0.1",
+  "latestVersion": "1.0.2",
+  "minRequiredVersion": "1.0.2",
   "forceUpdate": true,
   "releaseUrl": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest",
   "titleEn": "New Required Update",
   "titleAr": "تحديث إجباري جديد",
-  "messageEn": "A new version of BREVIS is available. Please download and install the latest update to continue using the app.",
-  "messageAr": "يتوفر إصدار جديد وإجباري من برنامج BREVIS. يرجى تحميل وتثبيت التحديث الآن للاستمرار في استخدام البرنامج.",
+  "messageEn": "BREVIS v1.0.2 is available with mandatory in-app update support and cross-platform stability fixes. Please update to continue.",
+  "messageAr": "يتوفر الإصدار v1.0.2 من برنامج BREVIS بميزة التحديث الإجباري داخل البرنامج وتحسينات الاستقرار. يرجى التحديث الآن للاستمرار.",
   "notesEn": [
+    "Forced in-app update notifications & direct OS installer links",
     "Preserves original vertical Reels & custom aspect ratios automatically",
     "1-Click Linux .deb installer & native multi-file drag-and-drop",
-    "Batch queue stability, UI polish, and hardware encoding fixes"
+    "Batch queue reliability, UI polish & Android MediaCodec fixes"
   ],
   "notesAr": [
+    "إضافة إشعار التحديث الإجباري داخل البرنامج مع تحميل مباشر لنسخة نظامك",
     "الحفاظ التلقائي على مقاس الريلز الطولية والفيديوهات الأصلية",
     "مثبّت لينكس بضغطة واحدة (.deb) ودعم السحب والإفلات للملفات والمجلدات",
-    "تحسينات استقرار قائمة الانتظار والواجهة والتسريع العتادي"
+    "تحسينات استقرار قائمة الانتظار والواجهة وإصلاحات نسخة أندرويد"
   ],
   "downloads": {
     "windows": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe",
-    "windowsPortable": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.1.zip",
-    "macos": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-macOS.dmg",
-    "linuxDeb": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.1_amd64.deb",
-    "linuxTar": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Linux-x64.tar.gz",
-    "android": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Android.apk"
+    "windowsPortable": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.2.zip",
+    "macos": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-macOS.dmg",
+    "linuxDeb": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.2_amd64.deb",
+    "linuxTar": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-Linux-x64.tar.gz",
+    "android": "https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-Android.apk"
   }
 }

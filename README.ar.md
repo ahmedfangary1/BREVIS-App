@@ -26,27 +26,27 @@
     <img src="assets/download-btn-ar.png" height="54" alt="تحميل المثبّت (.exe)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.1.zip">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.2.zip">
     <img src="assets/download-zip-btn-ar.png" height="54" alt="تحميل النسخة المحمولة (.zip)" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-macOS.dmg">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-macOS.dmg">
     <img src="assets/download-macos-btn-ar.png" height="54" alt="تحميل لنظام macOS (.dmg)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.1_amd64.deb">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.2_amd64.deb">
     <img src="assets/download-linux-deb-btn-ar.png" height="54" alt="مثبّت لينكس بضغطة واحدة (.deb)" />
   </a>
   &nbsp;
-  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Android.apk">
+  <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-Android.apk">
     <img src="assets/download-android-btn-ar.png" height="54" alt="تحميل لتطبيق Android (.apk)" />
   </a>
 </p>
 
 <p align="center">
-  <strong>الإصدار 1.0.1</strong> • Windows • macOS • Linux • Android •
+  <strong>الإصدار 1.0.2</strong> • Windows • macOS • Linux • Android •
   <a href="https://ahmedfangary1.github.io/BREVIS-App/">الموقع الرسمي</a> •
   <a href="https://github.com/ahmedfangary1/BREVIS-App/releases">جميع الإصدارات</a> •
   <a href="LEGAL_BREVIS.txt">حقوق الملكية والنشر</a>
@@ -75,7 +75,7 @@
       <br /><br />
       <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Setup.exe"><strong>المثبّت (.exe)</strong></a> • <code>34.1 ميجا</code>
       <br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.1.zip"><strong>محمولة (.zip)</strong></a> • <code>42.0 ميجا</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-Portable-v1.0.2.zip"><strong>محمولة (.zip)</strong></a> • <code>42.0 ميجا</code>
     </td>
     <td width="25%" valign="top">
       <strong>ماك (macOS)</strong>
@@ -84,7 +84,7 @@
       <br /><br />
       تسريع أبل <strong>VideoToolbox</strong> (H.264 / HEVC)، وتصدير ProRes 422 <code>.mov</code> لأجهزة Intel وApple Silicon.
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-macOS.dmg"><strong>حزمة ماك (.dmg)</strong></a>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-macOS.dmg"><strong>حزمة ماك (.dmg)</strong></a>
       <br />
       <code>15.7 ميجا</code>
     </td>
@@ -95,9 +95,9 @@
       <br /><br />
       مثبّت بضغطة واحدة <code>.deb</code> (Ubuntu / Mint / Debian) مع <strong>FFmpeg</strong> مدمج ودعم <strong>NVENC / QSV / VAAPI</strong>.
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.1_amd64.deb"><strong>مثبّت (.deb)</strong></a> • <code>80.3 ميجا</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/brevis_1.0.2_amd64.deb"><strong>مثبّت (.deb)</strong></a> • <code>80.3 ميجا</code>
       <br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Linux-x64.tar.gz"><strong>حزمة (.tar.gz)</strong></a> • <code>102 ميجا</code>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-Linux-x64.tar.gz"><strong>حزمة (.tar.gz)</strong></a> • <code>102 ميجا</code>
     </td>
     <td width="25%" valign="top">
       <strong>أندرويد (7.0+)</strong>
@@ -106,7 +106,7 @@
       <br /><br />
       واجهة لمس أنيقة (داكن/فاتح) لضغط وتصغير وقص وكتم الفيديو وحفظه مباشرة في <code>Movies/BREVIS</code>.
       <br /><br />
-      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.1-Android.apk"><strong>تطبيق أندرويد (.apk)</strong></a>
+      <a href="https://github.com/ahmedfangary1/BREVIS-App/releases/latest/download/Brevis-v1.0.2-Android.apk"><strong>تطبيق أندرويد (.apk)</strong></a>
       <br />
       <code>4.8 ميجا</code>
     </td>
@@ -189,16 +189,16 @@
 
 ## طريقة التثبيت والتشغيل
 
-- **Windows (`x64`)**: شغّل **`Brevis-Setup.exe`** لمثبّت ويندوز (عربي/إنجليزي)، أو فك ضغط **`Brevis-Portable-v1.0.1.zip`** وشغّل **`Brevis.exe`** مباشرة.
-- **macOS**: افتح **`Brevis-v1.0.1-macOS.dmg`** واسحب **BREVIS** إلى مجلد **Applications** (عند الفتح الأول إذا ظهر تنبيه أمان: كليك يمين ← **Open**).
+- **Windows (`x64`)**: شغّل **`Brevis-Setup.exe`** لمثبّت ويندوز (عربي/إنجليزي)، أو فك ضغط **`Brevis-Portable-v1.0.2.zip`** وشغّل **`Brevis.exe`** مباشرة.
+- **macOS**: افتح **`Brevis-v1.0.2-macOS.dmg`** واسحب **BREVIS** إلى مجلد **Applications** (عند الفتح الأول إذا ظهر تنبيه أمان: كليك يمين ← **Open**).
 - **Linux (`x64`)**:
-  - **تثبيت بالواجهة بضغطة واحدة (Ubuntu / Mint / Debian)**: حمّل **`brevis_1.0.1_amd64.deb`** واضغط عليه مرتين ثم اضغط **تثبيت**.
+  - **تثبيت بالواجهة بضغطة واحدة (Ubuntu / Mint / Debian)**: حمّل **`brevis_1.0.2_amd64.deb`** واضغط عليه مرتين ثم اضغط **تثبيت**.
   - **أو بسطر واحد لأي توزيعة**:
     ```bash
     curl -fsSL https://ahmedfangary1.github.io/BREVIS-App/install.sh | bash
     ```
-  - **الحزمة المضغوطة**: فك ضغط `Brevis-v1.0.1-Linux-x64.tar.gz` وشغّل `./Brevis/install.sh` (أو `./Brevis/Brevis`).
-- **Android (`7.0+`)**: افتح ملف **`Brevis-v1.0.1-Android.apk`** واسمح بالتثبيت ثم اختر فيديوهاتك ليتم حفظ الناتج مباشرة في مجلد **`Movies/BREVIS`**.
+  - **الحزمة المضغوطة**: فك ضغط `Brevis-v1.0.2-Linux-x64.tar.gz` وشغّل `./Brevis/install.sh` (أو `./Brevis/Brevis`).
+- **Android (`7.0+`)**: افتح ملف **`Brevis-v1.0.2-Android.apk`** واسمح بالتثبيت ثم اختر فيديوهاتك ليتم حفظ الناتج مباشرة في مجلد **`Movies/BREVIS`**.
 
 ---
 
@@ -207,7 +207,7 @@
 تم إنشاء وتطوير برنامج **BREVIS** بالكامل من قِبل المطوّر **Ahmed Fangary**.
 
 - **تطوير وملكية:** Ahmed Fangary
-- **اسم البرنامج:** BREVIS (`الإصدار 1.0.1`)
+- **اسم البرنامج:** BREVIS (`الإصدار 1.0.2`)
 - **جميع الحقوق محفوظة © 2026 Ahmed Fangary.**
 
 للاطلاع على نص وثيقة الملكية الكاملة وشروط الاستخدام راجع [LEGAL_BREVIS.txt](LEGAL_BREVIS.txt).
